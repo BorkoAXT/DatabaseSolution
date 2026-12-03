@@ -6,7 +6,9 @@ public class Program
 {
     public static void Main(string[] args)
     {
+        
         var ctx = new TechServiceDbContext();
+            Seeding.Seed(ctx);
             Verify(ctx);
     }
     public static void Verify(TechServiceDbContext ctx)
