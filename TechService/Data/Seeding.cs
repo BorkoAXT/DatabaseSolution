@@ -3,7 +3,7 @@ using TechService.Entities;
 
 namespace TechService.Data;
 
-public static class Seeding
+/*public static class Seeding
 {
     public static void Seed(DbContext context)
     {
@@ -16,17 +16,17 @@ public static class Seeding
         {
             new Customer
             {
-                Name = "Иван Петров",
+                FullName = "Иван Петров",
                 Phone = "0898898898",
             },
             new Customer
             {
-                Name = "Мария Георгиева",
+                FullName = "Мария Георгиева",
                 Phone = null,
             },
             new Customer
             {
-                Name = "Николай Димитров",
+                FullName = "Николай Димитров",
                 Phone = null,
             },
         };
@@ -77,42 +77,42 @@ public static class Seeding
                 Device = devices[0],
                 ReportedProblem = "Прегрява и се изключва при натоварване.",
                 CreatedOn = new DateTime(2026, 11, 2),
-                IsCompleted = true,
+                Status = true,
             },
             new RepairOrder
             {
                 Device = devices[0],
                 ReportedProblem = "Вентилаторът издава силен шум.",
                 CreatedOn = new DateTime(2026, 11, 20),
-                IsCompleted = false,
+                Status = false,
             },
             new RepairOrder
             {
                 Device = devices[1],
                 ReportedProblem = "Операционната система не стартира.",
                 CreatedOn = new DateTime(2026, 11, 5),
-                IsCompleted = true,
+                Status = true,
             },
             new RepairOrder
             {
                 Device = devices[2],
                 ReportedProblem = "Появява се син екран при работа.",
                 CreatedOn = new DateTime(2026, 11, 23),
-                IsCompleted = false,
+                Status = false,
             },
             new RepairOrder
             {
                 Device = devices[3],
                 ReportedProblem = "Батерията не се зарежда.",
                 CreatedOn = new DateTime(2026, 11, 25),
-                IsCompleted = false,
+                Status = false,
             },
             new RepairOrder
             {
                 Device = devices[4],
                 ReportedProblem = "Устройството работи много бавно.",
                 CreatedOn = new DateTime(2026, 11, 10),
-                IsCompleted = true,
+                Status = true,
             },
         };
 
@@ -139,4 +139,4 @@ public static class Seeding
 
         context.SaveChanges();
     }
-}
+}*/

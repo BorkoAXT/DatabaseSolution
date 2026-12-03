@@ -1,4 +1,5 @@
 ﻿using TechService.Data;
+using TechService.Entities;
 
 public static class Reports
 {
@@ -7,7 +8,7 @@ public static class Reports
         var customers = ctx.Customers
             .Select(c => new
             {
-                c.Name,
+                Name = c.FullName,
                 Devices = c.Devices.Select(d => new { d.Brand, d.Model, d.SerialNumber })
             })
             .ToList();
@@ -23,10 +24,10 @@ public static class Reports
     public static void PrintUnfinishedOrders(TechServiceDbContext ctx)
     {
         var orders = ctx.RepairOrders
-            .Where(o => !o.IsCompleted)
+            .Where(o => o.Status == Status.Completed)
             .Select(o => new
             {
-                Customer = o.Device.Customer.Name,
+                Customer = o.Device.Customer.FullName,
                 o.Device.Brand,
                 o.Device.Model,
                 Problem = o.ReportedProblem,
@@ -70,7 +71,7 @@ public static class Reports
             {
                 o.CreatedOn,
                 o.ReportedProblem,
-                o.IsCompleted,
+                IsCompleted = o.Status,
                 Total = o.RepairTasks.Sum(a => a.Price)
             })
             .ToList();

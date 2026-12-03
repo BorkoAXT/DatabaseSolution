@@ -9,7 +9,7 @@ public class RepairTask
     public int Id { get; set; }
     [ForeignKey(nameof(RepairOrderId))]
     public int RepairOrderId { get; set; }
-    [MaxLength(100)]
+    [MaxLength(500)]
     public string Description { get; set; }
     
     public decimal Price { get; set; }

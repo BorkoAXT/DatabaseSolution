@@ -16,7 +16,7 @@ public class RepairOrder
     
     public DateTime CreatedOn { get; set; } = DateTime.Now;
     
-    public bool IsCompleted { get; set; } 
+    public Status Status { get; set; } 
     
     public Device? Device { get; set; }
     
